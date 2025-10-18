@@ -22,7 +22,7 @@ const Products = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get(`${baseUrl}/api/products`, {
+      const response = await axios.get(`${baseUrl}/products`, {
         withCredentials: true
       });
       // Backend returns { success: true, message: "...", products: [...] }
@@ -36,7 +36,7 @@ const Products = () => {
 
   const handleLogout = async () => {
     try {
-      await axios.post(`${baseUrl}/api/users/logout`, {}, {
+      await axios.post(`${baseUrl}/users/logout`, {}, {
         withCredentials: true
       });
     } catch (error) {
