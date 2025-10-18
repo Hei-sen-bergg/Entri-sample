@@ -11,7 +11,7 @@ const port = 4000;
 connectDB();
 
 // Middleware
-app.use(cors({origin: ['http://localhost:5173', 'http://localhost:5175', 'https://entri-sample.vercel.app/'], credentials: true}));
+app.use(cors({origin: ['http://localhost:5173', 'http://localhost:5175', 'https://entri-sample.vercel.app'], credentials: true}));
 app.use(express.json());
 app.use(cookieParser());
 
