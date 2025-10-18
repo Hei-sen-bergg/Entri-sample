@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import CreateProduct from '../components/CreateProduct';
+const baseUrl = import.meta.env.VITE_BASE_URL;
+
 
 const Products = () => {
   const [products, setProducts] = useState([]);
@@ -20,7 +22,7 @@ const Products = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get('http://localhost:4000/api/products', {
+      const response = await axios.get(`${baseUrl}/api/products`, {
         withCredentials: true
       });
       // Backend returns { success: true, message: "...", products: [...] }
@@ -34,7 +36,7 @@ const Products = () => {
 
   const handleLogout = async () => {
     try {
-      await axios.post('http://localhost:4000/api/users/logout', {}, {
+      await axios.post(`${baseUrl}/api/users/logout`, {}, {
         withCredentials: true
       });
     } catch (error) {

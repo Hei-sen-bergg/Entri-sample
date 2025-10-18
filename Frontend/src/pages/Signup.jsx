@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
+const baseUrl = import.meta.env.VITE_BASE_URL;
+
 
 const Signup = () => {
   const [data, setData] = useState({ name: '', email: '', password: ''});
@@ -18,7 +20,7 @@ const Signup = () => {
     setError('');
     
     try {
-      const response = await axios.post('http://localhost:4000/api/users/register', data, {
+      const response = await axios.post(`${baseUrl}/users/register`, data, {
         withCredentials: true
       });
       
